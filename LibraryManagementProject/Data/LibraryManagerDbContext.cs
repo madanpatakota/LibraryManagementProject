@@ -29,7 +29,7 @@ namespace LibraryManagementProject.Data
 
             //server , database 
 
-            string details = "server=.;Database=LibraryDatabase;Trusted_Connection=True;TrustServerCertificate=True;";
+            string details = "server=_______________________________;Database=LibraryDatabase;Trusted_Connection=True;TrustServerCertificate=True;";
 
 
             optionsBuilder.UseSqlServer(details);
