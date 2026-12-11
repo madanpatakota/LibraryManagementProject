@@ -22,6 +22,27 @@ namespace LibraryManagementProject.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("LibraryManagementProject.Models.Publisher", b =>
+                {
+                    b.Property<int>("PublisherID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PublisherID"));
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("PublisherID");
+
+                    b.ToTable("Publishers", (string)null);
+                });
+
             modelBuilder.Entity("LibraryManagementProject.models.Author", b =>
                 {
                     b.Property<int>("AuthorId")
@@ -60,15 +81,21 @@ namespace LibraryManagementProject.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int?>("PublisherID")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("BookId");
 
                     b.HasIndex("AuthorId");
 
                     b.HasIndex("CategoryID");
+
+                    b.HasIndex("PublisherID");
 
                     b.ToTable("Books", (string)null);
                 });
@@ -114,7 +141,9 @@ namespace LibraryManagementProject.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("No Name");
 
                     b.HasKey("MemberId");
 
@@ -135,9 +164,18 @@ namespace LibraryManagementProject.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("LibraryManagementProject.Models.Publisher", null)
+                        .WithMany("Books")
+                        .HasForeignKey("PublisherID");
+
                     b.Navigation("author");
 
                     b.Navigation("category");
+                });
+
+            modelBuilder.Entity("LibraryManagementProject.Models.Publisher", b =>
+                {
+                    b.Navigation("Books");
                 });
 
             modelBuilder.Entity("LibraryManagementProject.models.Author", b =>
